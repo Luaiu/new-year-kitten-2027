@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru" class="loading" style="background:#070E1F"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Котёнок-маг</title>
+<html lang="ru" class="loading" style="background:#070E1F"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>new-year-kitten-2027</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#070E1F;color:#d6f5d7;font-family:Consolas,monospace;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none}#panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#070E1FCC;text-align:center}article{padding:32px;background:#070E1F;border:2px solid #d6f5d7}button{font:inherit;padding:12px 24px;background:#d6f5d7;color:#09271f;border:0;cursor:pointer}p{line-height:1.6}
 @font-face{font-family:'Press Start 2P';src:url('7b939b816f8ce185.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 #intro{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:#070E1FCC;touch-action:manipulation}
-#intro .intro-layout{position:absolute;left:50%;top:50%;width:432px;height:402px;transform:translate(-50%,-50%) scale(var(--intro-scale,1));transform-origin:center;font-family:'Press Start 2P',monospace;color:#2F2016;text-align:center;flex:none}
+#intro .intro-layout{position:absolute;left:50%;top:calc(50% - var(--intro-lift, 0px));width:432px;height:402px;transform:translate(-50%,-50%) scale(var(--intro-scale,1));transform-origin:center;font-family:'Press Start 2P',monospace;color:#2F2016;text-align:center;flex:none}
 .intro-card{position:absolute;left:36px;top:76px;width:360px;height:326px;background:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYwIiBoZWlnaHQ9IjMyNiIgdmlld0JveD0iMCAwIDM2MCAzMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIzNTIiIGhlaWdodD0iMzE4IiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNzFfMTAyKSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2U9IiNEODIxMjMiLz4KPHJlY3QgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0id2hpdGUiLz4KPHJlY3QgeD0iMTQ0IiB5PSIzMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSIyMTYiIHk9IjMxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjI4OCIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0id2hpdGUiLz4KPHJlY3QgeD0iNzIiIHk9IjMxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjQ4IiB5PSIzMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNDM5RDM3Ii8+CjxyZWN0IHg9IjE5MiIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iIzQzOUQzNyIvPgo8cmVjdCB4PSIyNjQiIHk9IjMxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgiIGZpbGw9IiM0MzlEMzciLz4KPHJlY3QgeD0iMzM2IiB5PSIzMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNDM5RDM3Ii8+CjxyZWN0IHg9IjEyMCIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iIzQzOUQzNyIvPgo8cmVjdCB4PSIyNCIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iI0Q4MjEyMyIvPgo8cmVjdCB4PSIxNjgiIHk9IjMxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgiIGZpbGw9IiNEODIxMjMiLz4KPHJlY3QgeD0iMjQwIiB5PSIzMTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiBmaWxsPSIjRDgyMTIzIi8+CjxyZWN0IHg9IjMxMiIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iI0Q4MjEyMyIvPgo8cmVjdCB4PSI5NiIgeT0iMzE4IiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iI0Q4MjEyMyIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzcxXzEwMiIgeDE9IjE4MCIgeTE9IjAiIHgyPSIxODAiIHkyPSIzMjYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0YzRTZENSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFOEQ1QjQiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K') center/100% 100% no-repeat}
 .intro-header{position:absolute;left:0;top:0;width:432px;height:132px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
 #intro .intro-text{position:absolute;left:52px;top:148px;width:328px;margin:0;font-family:'Roboto',sans-serif;font-size:18px;font-weight:500;line-height:22px;color:#2F2016}
@@ -124,6 +124,7 @@ const CONFIG = {
   boxFallSpeed:[400,1000,50,'Скорость падения подарка, пиксели в секунду'],
   finaleVictoryDelay:[500,2000,250,'Пауза после салюта, миллисекунды'],
  },
+ phoneHintScale:0.55, // Доля исходного размера подсказки прыжка на телефоне.
  jumpHintHoldMs:900, // Сколько миллисекунд подсказка видна перед забегом.
  jumpHintFadeMs:300, // Длительность исчезновения подсказки в миллисекундах.
  pitOpeningLeft:121, // Левый край провала на рисунке ямы.
@@ -185,6 +186,7 @@ const CONFIG = {
  two:2, // Делитель пополам и множитель физики.
  width:1100, // Логическая ширина игрового поля.
  landscapeMaxHeight:500, // Максимальная высота горизонтального окна телефона в пикселях.
+ phoneIntroLift:10, // На сколько пикселей поднять окна старта и поражения на телефоне.
  landscapeIntroMargin:48, // Общий запас сверху и снизу для окон старта и поражения на телефоне.
  landscapeMargin:12, // Общий запас сверху и снизу для свитка победы на телефоне.
  compactWidth:640, // Минимальная ширина обзора для прыжка на узком экране.
@@ -200,6 +202,7 @@ const CONFIG = {
  step:0.008, // Шаг расчёта движения.
  frameMax:0.1, // Максимальная задержка кадра.
  milliseconds:1000, // Миллисекунд в секунде.
+ phonePixelRatioMax:1.5, // Предельная плотность отрисовки сцены на телефоне для снижения нагрузки.
  pixelRatioMax:2, // Максимальная плотность изображения.
  firstDelay:3, // Секунды до первых объектов.
  spawnAhead:900, // Запас генерации объектов за правым краем экрана.
@@ -243,6 +246,8 @@ const CONFIG = {
  starHudCenterOffset:14, // Смещение центра иконки вверх от строки счётчика.
  starGlow:18, // Сила свечения звёзд.
  inset:5, // Отступ области столкновения от края героя.
+ phoneHudX:24, // Левый отступ счётчика на телефонах в игровых пикселях.
+ phoneHudGap:4, // Запас от края выреза камеры в экранных пикселях.
  hudX:40, // Левый отступ надписей.
  hudY:60, // Высота крупного счётчика.
  hudSize:24, // Размер крупного счётчика звёзд.
@@ -378,7 +383,7 @@ const groundImages=[new Image(),new Image()];
 const platformImages=CONFIG.platformWidths.map(()=>new Image());
 const branchImages=[new Image(),new Image()];
 let groundTiles=new Map();
-let w,h,scale,screenLeft,worldWidth,last,elapsed,distance,y,velocity,encounters,nextSpawn,stars,running,grounded,obstacleStreak,lastObstacleType;
+let w,h,scale,pixelScale,hudScale,hudLeft,worldWidth,last,elapsed,distance,y,velocity,encounters,nextSpawn,stars,running,grounded,obstacleStreak,lastObstacleType;
 let audio,lastObstacleGap;
 function jumpGravity(){return CONFIG.two*CONFIG.jumpHeight/CONFIG.timeToApex**CONFIG.two;}
 function advanceJump(dt){
@@ -421,17 +426,26 @@ function syncOrientation(){
 function resize(){
  w=innerWidth;h=innerHeight;
  syncOrientation();
- const d=Math.min(devicePixelRatio||CONFIG.one,CONFIG.pixelRatioMax);
+ const phone=Math.min(w,h)<=CONFIG.landscapeMaxHeight&&navigator.maxTouchPoints>CONFIG.zero;
+ jumpHint.firstElementChild.style.transform=phone?'scale('+CONFIG.phoneHintScale+')':'';
+ const d=Math.min(devicePixelRatio||CONFIG.one,phone?CONFIG.phonePixelRatioMax:CONFIG.pixelRatioMax);
  canvas.style.width='100vw';canvas.style.height='100dvh';
- canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ const width=Math.round(w*d),height=Math.round(h*d);
+ if(canvas.width!==width)canvas.width=width;
+ if(canvas.height!==height)canvas.height=height;
  ctx.setTransform(canvas.width/w,CONFIG.zero,CONFIG.zero,canvas.height/h,CONFIG.zero,CONFIG.zero);
  const landscape=w>h&&h<=CONFIG.landscapeMaxHeight;
  const introMargin=landscape?CONFIG.landscapeIntroMargin:CONFIG.introScreenMargin;
  const winMargin=landscape?CONFIG.landscapeMargin:CONFIG.winPopupMargin;
  // На всех экранах оставляем столько же снега, сколько на ПК.
- screenLeft=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--screen-left'))||CONFIG.zero;
+ const screenLeft=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--screen-left'))||CONFIG.zero;
  scale=Math.min(w/CONFIG.compactWidth,h/CONFIG.height);
  worldWidth=w/scale;
+ hudScale=Math.max(scale,CONFIG.hudMinSize/CONFIG.hudSize);
+ hudLeft=phone?Math.max(CONFIG.phoneHudX*hudScale,screenLeft+CONFIG.phoneHudGap):screenLeft+CONFIG.hudX*hudScale;
+ // Стыкуем фрагменты фона по пикселям рисунка с учётом плотности экрана.
+ pixelScale=scale*canvas.width/w;
+ intro.style.setProperty('--intro-lift',(phone&&landscape?CONFIG.phoneIntroLift:CONFIG.zero)+'px');
  intro.style.setProperty('--intro-scale',Math.max(CONFIG.zero,Math.min(CONFIG.one,(w-introMargin)/CONFIG.introWidth,(h-introMargin)/CONFIG.introHeight)));
  winPopup.style.setProperty('--win-scale',Math.max(CONFIG.zero,Math.min(CONFIG.one,(w-winMargin)/CONFIG.winPopupWidth,(h-winMargin)/CONFIG.winPopupHeight)));
 }
@@ -858,8 +872,8 @@ function drawGround(){
  for(let tile=first;tile<=last;tile+=CONFIG.one){
   if(!groundTiles.has(tile))groundTiles.set(tile,Math.floor(Math.random()*CONFIG.groundVariantCount));
   const img=groundImages[groundTiles.get(tile)];
-  const left=Math.round((tile*tileWidth-distance)*scale)/scale;
-  const right=Math.round(((tile+CONFIG.one)*tileWidth-distance)*scale)/scale;
+  const left=Math.round((tile*tileWidth-distance)*pixelScale)/pixelScale;
+  const right=Math.round(((tile+CONFIG.one)*tileWidth-distance)*pixelScale)/pixelScale;
   ctx.drawImage(img,CONFIG.zero,CONFIG.groundSourceTop,CONFIG.groundSourceWidth,CONFIG.groundSourceHeight-CONFIG.groundSourceTop,left,top,right-left,height);
  }
  ctx.restore();
@@ -942,8 +956,8 @@ function draw(){
  const firstBackground=Math.floor(backgroundOffset/backgroundWidth);
  ctx.save();ctx.imageSmoothingEnabled=false;
  for(let tile=firstBackground;tile*backgroundWidth-backgroundOffset<worldWidth;tile+=CONFIG.one){
-  const left=Math.round((tile*backgroundWidth-backgroundOffset)*scale)/scale;
-  const right=Math.round(((tile+CONFIG.one)*backgroundWidth-backgroundOffset)*scale)/scale;
+  const left=Math.round((tile*backgroundWidth-backgroundOffset)*pixelScale)/pixelScale;
+  const right=Math.round(((tile+CONFIG.one)*backgroundWidth-backgroundOffset)*pixelScale)/pixelScale;
   ctx.drawImage(backgroundImage,left,-extraHeight,right-left,backgroundHeight);
  }
  ctx.restore();
@@ -976,7 +990,14 @@ function draw(){
     ctx.restore();
    }
   }
-  if(!o.collected){ctx.shadowColor=CONFIG.gold;ctx.shadowBlur=CONFIG.starGlow;star(o.starPosition-distance,CONFIG.ground-o.starAltitude,CONFIG.starRadius);ctx.shadowBlur=CONFIG.zero;}
+  if(!o.collected){
+   const starX=o.starPosition-distance;
+   const margin=CONFIG.starRadius+CONFIG.two*CONFIG.starGlow/pixelScale;
+   if(starX < -margin || starX > worldWidth+margin)continue;
+   ctx.shadowColor=CONFIG.gold;ctx.shadowBlur=CONFIG.starGlow;
+   star(starX,CONFIG.ground-o.starAltitude,CONFIG.starRadius);
+   ctx.shadowBlur=CONFIG.zero;
+  }
  }
  if(finale){
   const width=CONFIG.finaleTreeHeight*treeImage.naturalWidth/treeImage.naturalHeight;
@@ -1001,17 +1022,16 @@ function draw(){
  drawKitten();
  ctx.restore();
  ctx.restore();
- const hudScale=Math.max(scale,CONFIG.hudMinSize/CONFIG.hudSize);
- ctx.save();ctx.translate(screenLeft,CONFIG.zero);ctx.scale(hudScale,hudScale);
+ ctx.save();ctx.translate(hudLeft,CONFIG.zero);ctx.scale(hudScale,hudScale);
  ctx.fillStyle=CONFIG.gold;ctx.font=CONFIG.hudSize+'px "Press Start 2P", monospace';
  ctx.save();ctx.shadowColor=CONFIG.gold;ctx.shadowBlur=CONFIG.starGlow;
- star(CONFIG.hudX+CONFIG.starHudRadius,CONFIG.hudY-CONFIG.starHudCenterOffset,CONFIG.starHudRadius);
+ star(CONFIG.starHudRadius,CONFIG.hudY-CONFIG.starHudCenterOffset,CONFIG.starHudRadius);
  ctx.restore();
  const scoreText=stars+'/'+CONFIG.starsToWin;
  // Выравниваем по цифрам: наклонная черта выступает ниже и смещает центр всей строки.
  const scoreMetrics=ctx.measureText(String(stars)+String(CONFIG.starsToWin));
  const scoreY=CONFIG.hudY-CONFIG.starHudCenterOffset+(scoreMetrics.actualBoundingBoxAscent-scoreMetrics.actualBoundingBoxDescent)/CONFIG.two;
- ctx.fillText(scoreText,CONFIG.hudX+CONFIG.starHudTextOffset,scoreY);
+ ctx.fillText(scoreText,CONFIG.starHudTextOffset,scoreY);
  ctx.restore();
  drawBranches();
 }
