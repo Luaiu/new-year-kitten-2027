@@ -445,6 +445,8 @@ function resize(){
  hudLeft=phone?Math.max(CONFIG.phoneHudX*hudScale,screenLeft+CONFIG.phoneHudGap):screenLeft+CONFIG.hudX*hudScale;
  // Стыкуем фрагменты фона по пикселям рисунка с учётом плотности экрана.
  pixelScale=scale*canvas.width/w;
+ starSprites.clear();
+ sceneTiles=phone&&landscape?new Map():null;
  intro.style.setProperty('--intro-lift',(phone&&landscape?CONFIG.phoneIntroLift:CONFIG.zero)+'px');
  intro.style.setProperty('--intro-scale',Math.max(CONFIG.zero,Math.min(CONFIG.one,(w-introMargin)/CONFIG.introWidth,(h-introMargin)/CONFIG.introHeight)));
  winPopup.style.setProperty('--win-scale',Math.max(CONFIG.zero,Math.min(CONFIG.one,(w-winMargin)/CONFIG.winPopupWidth,(h-winMargin)/CONFIG.winPopupHeight)));
@@ -831,11 +833,29 @@ function update(dt){
 function ellipse(x,y,rx,ry,color){
  ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,CONFIG.zero,CONFIG.zero,Math.PI*CONFIG.two);ctx.fill();
 }
-function star(x,y,r){
- const width=r*CONFIG.two;
- const height=width*starImage.naturalHeight/starImage.naturalWidth;
+// Свечение рисуем один раз для звезды на дорожке и один раз для счётчика.
+const starSprites=new Map();
+function star(x,y,r,zoom){
+ let sprite=starSprites.get(r);
+ if(!sprite){
+  const sx=zoom*canvas.width/w,sy=zoom*canvas.height/h;
+  const halfWidth=r*sx,halfHeight=r*sy*starImage.naturalHeight/starImage.naturalWidth;
+  const padding=CONFIG.two*CONFIG.starGlow;
+  const image=document.createElement('canvas');
+  const cx=Math.ceil(halfWidth+padding),cy=Math.ceil(halfHeight+padding);
+  image.width=CONFIG.two*cx;
+  image.height=CONFIG.two*cy;
+  const brush=image.getContext('2d');
+  brush.imageSmoothingEnabled=false;
+  brush.shadowColor=CONFIG.gold;
+  brush.shadowBlur=CONFIG.starGlow;
+  brush.drawImage(starImage,cx-halfWidth,cy-halfHeight,CONFIG.two*halfWidth,CONFIG.two*halfHeight);
+  sprite={image,width:image.width/sx,height:image.height/sy};
+  starSprites.set(r,sprite);
+ }
+ const {image,width,height}=sprite;
  ctx.save();ctx.imageSmoothingEnabled=false;
- ctx.drawImage(starImage,x-width/CONFIG.two,y-height/CONFIG.two,width,height);
+ ctx.drawImage(image,x-width/CONFIG.two,y-height/CONFIG.two,width,height);
  ctx.restore();
 }
 function kittenFrame(){
@@ -861,6 +881,37 @@ let readyImages=CONFIG.zero;
 function imagesReady(){
  return readyImages===requiredImages.length;
 }
+// На телефоне готовим фрагменты в разрешении экрана. На стыке ширина
+// может меняться на пиксель, поэтому храним оба варианта отдельно.
+let sceneTiles=null;
+function drawSceneTile(img,sourceTop,left,top,width,height){
+ const sourceHeight=img.naturalHeight-sourceTop;
+ if(!sceneTiles){
+  ctx.drawImage(img,CONFIG.zero,sourceTop,img.naturalWidth,sourceHeight,left,top,width,height);
+  return;
+ }
+ const pixels=Math.round(width*pixelScale);
+ let variants=sceneTiles.get(img);
+ if(!variants){
+  variants=new Map();
+  sceneTiles.set(img,variants);
+ }
+ let tile=variants.get(pixels);
+ if(!tile){
+  const sy=scale*canvas.height/h;
+  const y=top*sy;
+  const row=Math.floor(y);
+  const buffer=document.createElement('canvas');
+  buffer.width=pixels;
+  buffer.height=Math.ceil(y+height*sy)-row;
+  const brush=buffer.getContext('2d');
+  brush.imageSmoothingEnabled=false;
+  brush.drawImage(img,CONFIG.zero,sourceTop,img.naturalWidth,sourceHeight,CONFIG.zero,y-row,pixels,height*sy);
+  tile={buffer,top:row/sy,height:buffer.height/sy};
+  variants.set(pixels,tile);
+ }
+ ctx.drawImage(tile.buffer,left,tile.top,width,tile.height);
+}
 function drawGround(){
  const ratio=groundRatio();
  const tileWidth=CONFIG.groundSourceWidth*ratio;
@@ -874,7 +925,7 @@ function drawGround(){
   const img=groundImages[groundTiles.get(tile)];
   const left=Math.round((tile*tileWidth-distance)*pixelScale)/pixelScale;
   const right=Math.round(((tile+CONFIG.one)*tileWidth-distance)*pixelScale)/pixelScale;
-  ctx.drawImage(img,CONFIG.zero,CONFIG.groundSourceTop,CONFIG.groundSourceWidth,CONFIG.groundSourceHeight-CONFIG.groundSourceTop,left,top,right-left,height);
+  drawSceneTile(img,CONFIG.groundSourceTop,left,top,right-left,height);
  }
  ctx.restore();
  for(const tile of groundTiles.keys())if(tile<first)groundTiles.delete(tile);
@@ -958,7 +1009,7 @@ function draw(){
  for(let tile=firstBackground;tile*backgroundWidth-backgroundOffset<worldWidth;tile+=CONFIG.one){
   const left=Math.round((tile*backgroundWidth-backgroundOffset)*pixelScale)/pixelScale;
   const right=Math.round(((tile+CONFIG.one)*backgroundWidth-backgroundOffset)*pixelScale)/pixelScale;
-  ctx.drawImage(backgroundImage,left,-extraHeight,right-left,backgroundHeight);
+  drawSceneTile(backgroundImage,CONFIG.zero,left,-extraHeight,right-left,backgroundHeight);
  }
  ctx.restore();
  drawGround();
@@ -994,9 +1045,7 @@ function draw(){
    const starX=o.starPosition-distance;
    const margin=CONFIG.starRadius+CONFIG.two*CONFIG.starGlow/pixelScale;
    if(starX < -margin || starX > worldWidth+margin)continue;
-   ctx.shadowColor=CONFIG.gold;ctx.shadowBlur=CONFIG.starGlow;
-   star(starX,CONFIG.ground-o.starAltitude,CONFIG.starRadius);
-   ctx.shadowBlur=CONFIG.zero;
+   star(starX,CONFIG.ground-o.starAltitude,CONFIG.starRadius,scale);
   }
  }
  if(finale){
@@ -1024,9 +1073,7 @@ function draw(){
  ctx.restore();
  ctx.save();ctx.translate(hudLeft,CONFIG.zero);ctx.scale(hudScale,hudScale);
  ctx.fillStyle=CONFIG.gold;ctx.font=CONFIG.hudSize+'px "Press Start 2P", monospace';
- ctx.save();ctx.shadowColor=CONFIG.gold;ctx.shadowBlur=CONFIG.starGlow;
- star(CONFIG.starHudRadius,CONFIG.hudY-CONFIG.starHudCenterOffset,CONFIG.starHudRadius);
- ctx.restore();
+ star(CONFIG.starHudRadius,CONFIG.hudY-CONFIG.starHudCenterOffset,CONFIG.starHudRadius,hudScale);
  const scoreText=stars+'/'+CONFIG.starsToWin;
  // Выравниваем по цифрам: наклонная черта выступает ниже и смещает центр всей строки.
  const scoreMetrics=ctx.measureText(String(stars)+String(CONFIG.starsToWin));
