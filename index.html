@@ -462,54 +462,81 @@ function start(){
  nextSpawn=CONFIG.playerX+CONFIG.runSpeed*CONFIG.firstDelay;
  running=true;panel.style.display='none';last=performance.now();
 }
-function jumpSound(){
+let jumpBufferAudio=null,starBufferAudio=null;
+function synthesizeJump(context,output){
+ const t=context.currentTime;
+ const osc=context.createOscillator(),filter=context.createBiquadFilter(),gain=context.createGain();
+ osc.type='triangle';
+ osc.frequency.setValueAtTime(CONFIG.soundFrequency,t);
+ osc.frequency.exponentialRampToValueAtTime(CONFIG.soundEndFrequency,t+CONFIG.soundSeconds);
+ filter.type='lowpass';
+ filter.frequency.value=CONFIG.soundFilterFrequency;
+ filter.Q.value=CONFIG.soundFilterQ;
+ gain.gain.setValueAtTime(CONFIG.zero,t);
+ gain.gain.linearRampToValueAtTime(CONFIG.soundVolume,t+CONFIG.soundAttackSeconds);
+ gain.gain.exponentialRampToValueAtTime(CONFIG.soundTailVolume,t+CONFIG.soundDecaySeconds);
+ gain.gain.linearRampToValueAtTime(CONFIG.zero,t+CONFIG.soundSeconds);
+ osc.connect(filter);filter.connect(gain);gain.connect(output);
+ osc.onended=()=>{osc.disconnect();filter.disconnect();gain.disconnect();};
+ osc.start(t);osc.stop(t+CONFIG.soundSeconds);
+}
+function synthesizeStar(context,output){
+ const start=context.currentTime;
+ for(const [i,frequency] of CONFIG.starSoundFrequencies.entries()){
+  const t=start+i*CONFIG.starSoundDelay;
+  const osc=context.createOscillator(),gain=context.createGain();
+  osc.type='sine';
+  osc.frequency.value=frequency;
+  gain.gain.setValueAtTime(CONFIG.zero,t);
+  gain.gain.linearRampToValueAtTime(CONFIG.starSoundVolume,t+CONFIG.starSoundAttack);
+  gain.gain.linearRampToValueAtTime(CONFIG.zero,t+CONFIG.starSoundSeconds);
+  osc.connect(gain);gain.connect(output);
+  osc.start(t);osc.stop(t+CONFIG.starSoundSeconds);
+  osc.onended=()=>{osc.disconnect();gain.disconnect();};
+ }
+}
+async function renderEffect(Offline,seconds,synthesize){
+ try{
+  const length=Math.ceil(seconds*audio.sampleRate);
+  const renderer=new Offline(CONFIG.one,length,audio.sampleRate);
+  synthesize(renderer,renderer.destination);
+  return await renderer.startRendering();
+ }catch{
+  // Если подготовка не удалась, создаём этот звук при воспроизведении.
+  return null;
+ }
+}
+async function prepareGameSounds(){
+ try{
+  audio??=new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')await audio.resume();
+  effectsOutput();
+  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!Offline)return;
+  // Учитываем задержку последней ноты, чтобы она прозвучала целиком.
+  const duration=CONFIG.starSoundSeconds+(CONFIG.starSoundFrequencies.length-CONFIG.one)*CONFIG.starSoundDelay;
+  [jumpBufferAudio,starBufferAudio]=await Promise.all([
+   jumpBufferAudio||renderEffect(Offline,CONFIG.soundSeconds,synthesizeJump),
+   starBufferAudio||renderEffect(Offline,duration,synthesizeStar)
+  ]);
+ }catch{}
+}
+function playEffect(buffer,synthesize){
  try{
   audio??=new(window.AudioContext||window.webkitAudioContext)();
   const play=()=>{
-   try{
-    const t=audio.currentTime;
-    const osc=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain();
-    osc.type='triangle';
-    osc.frequency.setValueAtTime(CONFIG.soundFrequency,t);
-    osc.frequency.exponentialRampToValueAtTime(CONFIG.soundEndFrequency,t+CONFIG.soundSeconds);
-    filter.type='lowpass';
-    filter.frequency.value=CONFIG.soundFilterFrequency;
-    filter.Q.value=CONFIG.soundFilterQ;
-    gain.gain.setValueAtTime(CONFIG.zero,t);
-    gain.gain.linearRampToValueAtTime(CONFIG.soundVolume,t+CONFIG.soundAttackSeconds);
-    gain.gain.exponentialRampToValueAtTime(CONFIG.soundTailVolume,t+CONFIG.soundDecaySeconds);
-    gain.gain.linearRampToValueAtTime(CONFIG.zero,t+CONFIG.soundSeconds);
-    osc.connect(filter);filter.connect(gain);gain.connect(effectsOutput());
-    osc.onended=()=>{osc.disconnect();filter.disconnect();gain.disconnect();};
-    osc.start(t);osc.stop(t+CONFIG.soundSeconds);
-   }catch{}
+   if(!buffer)return synthesize(audio,effectsOutput());
+   const source=audio.createBufferSource();
+   source.buffer=buffer;
+   source.connect(effectsOutput());
+   source.onended=()=>source.disconnect();
+   source.start();
   };
   if(audio.state==='suspended')audio.resume().then(play).catch(()=>{});else play();
  }catch{}
 }
-function starSound(){
- try{
-  audio??=new(window.AudioContext||window.webkitAudioContext)();
-  const play=()=>{
-   try{
-    const start=audio.currentTime;
-    for(const [i,frequency] of CONFIG.starSoundFrequencies.entries()){
-     const t=start+i*CONFIG.starSoundDelay;
-     const osc=audio.createOscillator(),gain=audio.createGain();
-     osc.type='sine';
-     osc.frequency.value=frequency;
-     gain.gain.setValueAtTime(CONFIG.zero,t);
-     gain.gain.linearRampToValueAtTime(CONFIG.starSoundVolume,t+CONFIG.starSoundAttack);
-     gain.gain.linearRampToValueAtTime(CONFIG.zero,t+CONFIG.starSoundSeconds);
-     osc.connect(gain);gain.connect(effectsOutput());
-     osc.start(t);osc.stop(t+CONFIG.starSoundSeconds);
-     osc.onended=()=>{osc.disconnect();gain.disconnect();};
-    }
-   }catch{}
-  };
-  if(audio.state==='suspended')audio.resume().then(play).catch(()=>{});else play();
- }catch{}
-}
+function jumpSound(){playEffect(jumpBufferAudio,synthesizeJump);}
+function starSound(){playEffect(starBufferAudio,synthesizeStar);}
 function launchJump(){
  bufferedUntil=null;
  grounded=false;
@@ -1120,6 +1147,7 @@ async function startWithJumpHint(popup){
  jumpHint.hidden=false;
  // Начинаем музыку по нажатию кнопки, пока браузер разрешает звук.
  startMusic();
+ void prepareGameSounds();
  void enterMobileFullscreen();
  const fade=jumpHint.animate(
   [{opacity:CONFIG.one},{opacity:CONFIG.zero}],
